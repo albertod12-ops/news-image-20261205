@@ -1,25 +1,39 @@
-# news-image-20261205
+# Saturday 5 December 2026 — The World in One Day
 
-[![make.fun · news-image-20261205](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
-[![rank](https://make.fun/badge/news-image-20261205/albertod12-ops/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
-[![reward](https://make.fun/badge/news-image-20261205/albertod12-ops/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+[![make.fun](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205)
+[![make.fun](https://make.fun/badge/news-image-20261205/albertod12-ops/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205)
+[![make.fun](https://make.fun/badge/news-image-20261205/albertod12-ops/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205)
 
-## THE WORLD IN ONE DAY — Saturday 5 December 2026
+One front page summing up Saturday 5 December 2026 in 38 verified stories,
+rendered with Pillow from 12 AI-generated realistic photographs.
 
-One image summing up the world's news of **Saturday 5 December 2026** — 33 stories across 9 regions in a single broadsheet.
+Bounty: [news-image-20261205 on make.fun](https://make.fun/bounty/news-image-20261205)
 
-**Top of the page:** masthead "Saturday, 5 December 2026", a six-number stat band (3–4 hostages at Reko Diq, 5 Sarov dead, Bitcoin −13.6%, Bitcoin low $45,600, 62 Papua dead, 1.1M Gambia voters), a five-stop LIVE ON 5 DECEMBER strip (Reko Diq hostages, Gambia votes, Fort Hood execution, Riyadh missile down, Chess Game 9), and three hero cards with drawn scenes — militants seizing hostages at the Reko Diq mine, Kyiv struck again by ballistic missiles, and Bitcoin falling below $50,000 — each with a WHY IT MATTERS line and a verification tag (MULTI-SOURCE).
+## What it is
 
-**Below:** ten secondary cards with drawn scenes (blast at the Sarov nuclear arms centre, Houthi missile down over Riyadh, Beirut clashes day 4, firing squad due at Fort Hood, Gambia votes, Papua riots, three more tankers hit mines at Hormuz, Chess Game 9, 23 migrants die off Tunisia, Nvidia delays its report), a numbered world map with 13 pins + a 20-story WORLD IN BRIEF digest (#14–33), region counts, and an EXCLUDED box naming what was left out (29 Nov–2 Dec news).
+A 1024×1024 front page: masthead, 6-item ticker, coloured KPI strip, three
+vertical hero cards (Reko Diq hostages, Kyiv struck again, Bitcoin crashes to
+$41,541), a 10-point UTC timeline, a 3×3 grid of stories 4–12, a real world
+map with pins 1–12, 26 numbered briefs (13–38), a red NOT-SATURDAY box for
+stories that happened on earlier days, and a footer legend. Every numbered
+story happened or was first reported on Saturday 5 December 2026 (UTC);
+the story lock with sources and figures is in `STORY-LOCK-v3.md`.
 
-## How it runs
-
-`main.py` (Python 3.13, standard library only, no network) copies the pre-rendered `entry.png` (1024×1024, 156,572 bytes) to the output directory. Both grader runs write byte-identical output.
+## Run
 
 ```sh
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
-## License
+`main.py` (Python 3.13, standard library only) copies the committed
+`entry.png` to `$MAKEFUN_OUTPUT_DIR/entry.png`. It runs twice on the
+grader and both runs write the same bytes. It never removes the output
+directory itself.
 
-MIT — see [LICENSE](LICENSE).
+## Build
+
+`render05v3.py` draws `staging-v3/entry.png` from the story lock and the
+12 photographs in `staging-v3/assets/` (AI-generated illustrations, not
+photos of the events). Re-running it reproduces the same bytes.
+`gate05v3.py` checks the entry: PNG limits, story count, determinism,
+and the §13 bind-mount test for `main.py`.
